@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block container %}
+
+<div class="max-w-7xl mx-auto p-8">
+
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-8">
+
+        <div>
+            <h1 class="text-5xl font-bold text-slate-800">
+                Students
+            </h1>
+            <p class="text-slate-500 mt-2">
+                Manage all student records from one place
+            </p>
+        </div>
+
+        <a href='/addstudent'
+            class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-6 py-3 rounded-2xl shadow-lg hover:scale-105 transition">
+
+            <i class="bi bi-plus-lg mr-2"></i>
+            Add Student
+
+        </a>
+
+    </div>
+
+    <div class="bg-white p-5 rounded-2xl shadow-lg mb-6">
+        <form method="GET" class="flex flex-col md:flex-row gap-4">
+            <input type="text" name="search" value="{{request.GET.search}}" placeholder="Search by name, department, gender..." class="flex-1 p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-300">
+            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl shadow-md transition duration-300">
+                 Search
+            </button>
+        </form>
+    </div>
+
+    <!-- Table Card -->
+    <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+
+        <div
+            class="bg-gradient-to-r from-slate-900 to-blue-900 px-8 py-5 flex justify-between items-center">
+
+            <h2 class="text-2xl font-bold text-white">
+                Student List
+            </h2>
+
+            <span
+                class="bg-white/10 px-4 py-2 rounded-xl text-white">
+                1250 Records
+            </span>
+
+        </div>
+
+        <div class="overflow-x-auto">
+
+            <table class="w-full">
+
+                <thead>
+
+                    <tr class="bg-slate-50 text-slate-700">
+
+                        <th class="px-6 py-4 text-left">Student</th>
+                        <th class="px-6 py-4 text-center">Gender</th>
+                        <th class="px-6 py-4 text-center">Phone</th>
+                        <th class="px-6 py-4 text-center">City</th>
+                        <th class="px-6 py-4 text-center">Course</th>
+                        <th class="px-6 py-4 text-center">Fees</th>
+                        <th class="px-6 py-4 text-center">Paid</th>
+                        <th class="px-6 py-4 text-center">Remain</th>
+                        <th class="px-6 py-4 text-center">Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+                    {% for i in student %}
+                        <tr class="border-t hover:bg-blue-50 transition">
+
+                            <td class="px-6 py-5">
+                                <div class="flex items-center gap-4">
+                                    <img src="/media/{{i.image}}"
+                                        class="w-12 h-12 rounded-full object-cover">
+
+                                    <h4 class="font-semibold text-slate-800">
+                                        {{i.name}}
+                                    </h4>
+                                </div>
+                            </td>
+
+                            <td class="text-center">{{i.gender}}</td>
+                            <td class="text-center">{{i.phone}}</td>
+                            <td class="text-center">{{i.city}}</td>
+                            <td class="text-center">{{i.course}}</td>
+                            <td class="text-center">{{i.fees}}</td>
+                            <td class="text-center text-green-600 font-semibold">{{i.paid}}</td>
+
+                            <td class="text-center">
+                                {% if i.remain == 0 %}
+                                    <span class="text-green-600 font-bold">
+                                        Complete
+                                    </span>
+                                {% else %}
+                                    <span class="text-red-600 font-bold">
+                                        {{ i.remain }}
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <div class="flex justify-center gap-2">
+                                    <a href="/student_show/{{i.id}}"
+                                        class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 hover:scale-110 transition pt-2">
+                                        <i class="bi bi-eye-fill pl-3"></i>
+                                    </a>
+
+                                    <a href="/student_upadate/{{i.id}}"
+                                        class="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 hover:scale-110 transition pt-2">
+                                        <i class="bi bi-pencil-fill pl-3"></i>
+                                    </a>
+
+                                    <a href="/student_delete/{{i.id}}"
+                                        class="w-10 h-10 rounded-xl bg-red-100 text-red-600 hover:scale-110 transition pt-2">
+                                        <i class="bi bi-trash-fill pl-3"></i>
+                                    </a>
+                                </div>
+                            </td>
+
+                        </tr>
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock container %}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block container %}
+
+    <div class="max-w-7xl mx-auto px-6 py-8">
+        <div class="flex justify-between items-center mb-8">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-800">
+                    Mark Attendance
+                </h1>
+                <p class="text-gray-500 mt-1">
+                    Select attendance status for each student.
+                </p>
+            </div>
+            <a href="/attendance" class="bg-gray-700 hover:bg-gray-800 text-white px-5 py-2 rounded-lg">
+                Attendance List
+            </a>
+        </div>
+        <div class="bg-white rounded-xl shadow p-6 mb-6">
+            <label class="font-semibold text-gray-700 block mb-2">
+                Attendance Date
+            </label>
+            <input type="date" class="border rounded-lg px-4 py-2 w-64 focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+        <div class="bg-white rounded-xl shadow overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead class="bg-gray-200">
+                        <tr>
+                            <th class="px-6 py-3 text-left">
+                                #
+                            </th>
+                            <th class="px-6 py-3 text-left">
+                                Student Name
+                            </th>
+                            <th class="px-6 py-3 text-center">
+                                Present
+                            </th>
+                            <th class="px-6 py-3 text-center">
+                                Absent
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b hover:bg-gray-50">
+                            <td class="px-6 py-4">1</td>
+                            <td class="px-6 py-4 font-medium">
+                                Rahul Patel
+                            </td>
+                            <td class="text-center">
+                                <input type="radio" name="rahul">
+                            </td>
+                            <td class="text-center">
+                                <input type="radio" name="rahul">
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="mt-8 flex justify-end gap-4">
+            <button class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-lg">
+                Cancel
+            </button>
+            <button class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-2 rounded-lg shadow">
+                Save Attendance
+            </button>
+        </div>
+    </div>
+
+{% endblock container %}

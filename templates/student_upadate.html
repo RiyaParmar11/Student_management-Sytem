@@ -1,0 +1,209 @@
+{% extends "base.html" %}
+
+{% block container %}
+
+<div class="max-w-6xl mx-auto py-10 px-6">
+
+
+    <div class="mb-8">
+
+        <h1 class="text-5xl font-bold text-slate-800">
+            Update Student
+        </h1>
+
+        <p class="text-slate-500 mt-2">
+            Update student information and save changes.
+        </p>
+
+    </div>
+
+
+    <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+
+        <!-- Card Header -->
+        <div class="bg-gradient-to-r from-slate-900 via-blue-900 to-slate-900 px-8 py-5">
+
+            <h2 class="text-2xl font-bold text-white">
+                Student Update Form
+            </h2>
+
+        </div>
+
+        <form method="POST" enctype="multipart/form-data" class="p-8">
+            {% csrf_token %}
+
+            <div class="grid md:grid-cols-3 gap-6">
+
+                <!-- Name -->
+                <div>
+                    <label class="block font-medium text-slate-700 mb-2">
+                        Student Name
+                    </label>
+
+                    <input type="text"
+                        name="name"
+                        value="{{ student.name }}"
+                        class="w-full border border-slate-300 rounded-2xl px-4 py-3 focus:border-blue-500 outline-none">
+                </div>
+
+                <!-- Gender -->
+                <div>
+                    <label class="block font-medium text-slate-700 mb-2">
+                        Gender
+                    </label>
+
+                    <select name="gender"
+                            class="w-full border border-slate-300 rounded-2xl px-4 py-3 focus:border-blue-500 outline-none">
+
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+
+                    </select>
+                </div>
+
+                <!-- Email -->
+                <div>
+                    <label class="block font-medium text-slate-700 mb-2">
+                        Email
+                    </label>
+
+                    <input type="email"
+                        name="email"
+                        value="{{ student.email }}"
+                        class="w-full border border-slate-300 rounded-2xl px-4 py-3 focus:border-blue-500 outline-none">
+                </div>
+
+                <!-- Phone -->
+                <div>
+                    <label class="block font-medium text-slate-700 mb-2">
+                        Phone Number
+                    </label>
+
+                    <input type="tel"
+                        name="phone"
+                        value="{{ student.phone }}"
+                        class="w-full border border-slate-300 rounded-2xl px-4 py-3 focus:border-blue-500 outline-none">
+                </div>
+
+                <!-- City -->
+                <div>
+                    <label class="block font-medium text-slate-700 mb-2">
+                        City
+                    </label>
+
+                    <input type="text"
+                        name="city"
+                        value="{{ student.city }}"
+                        class="w-full border border-slate-300 rounded-2xl px-4 py-3 focus:border-blue-500 outline-none">
+                </div>
+
+                <!-- Course -->
+                <div>
+                    <label class="block font-medium text-slate-700 mb-2">
+                        Course
+                    </label>
+
+                    <select name="course"
+                            class="w-full border border-slate-300 rounded-2xl px-4 py-3 focus:border-blue-500 outline-none">
+
+                        <option value="HTML">HTML</option>
+                        <option value="CSS">CSS</option>
+                        <option value="JavaScript">JavaScript</option>
+                        <option value="Python">Python</option>
+                        <option value="React">React</option>
+                        <option value="CCC">CCC</option>
+
+                    </select>
+                </div>
+
+                <!-- Fees -->
+                <div>
+                    <label class="block font-medium text-slate-700 mb-2">
+                        Fees
+                    </label>
+
+                    <input type="number"
+                        name="fees"
+                        value="{{ student.fees }}"
+                        class="w-full border border-slate-300 rounded-2xl px-4 py-3 focus:border-blue-500 outline-none">
+                </div>
+
+                <!-- Date of Admission -->
+                <div>
+                    <label class="block font-medium text-slate-700 mb-2">
+                        Date of Admission
+                    </label>
+
+                    <input type="date"
+                        name="doa"
+                        value="{{ student.doa|date:'Y-m-d' }}"
+                        class="w-full border border-slate-300 rounded-2xl px-4 py-3 focus:border-blue-500 outline-none">
+                </div>
+
+                <!-- Profile Picture -->
+                <div>
+                    <label class="block font-medium text-slate-700 mb-2">
+                        Change Profile Picture
+                    </label>
+
+                    <input type="file"
+                        name="image"
+                        class="w-full border border-slate-300 rounded-2xl px-4 py-3 focus:border-blue-500 outline-none">
+                </div>
+
+            </div>
+
+            <!-- Current Image -->
+            {% if student.image %}
+            <div class="mt-6">
+                <label class="block font-medium text-slate-700 mb-2">
+                    Current Profile Picture
+                </label>
+
+                <img src="{{ student.image.url }}"
+                    class="w-32 h-32 rounded-2xl object-cover border shadow">
+            </div>
+            {% endif %}
+
+            <!-- Address -->
+            <div class="mt-6">
+
+                <label class="block font-medium text-slate-700 mb-2">
+                    Address
+                </label>
+
+                <textarea rows="4"
+                        name="address"
+                        class="w-full border border-slate-300 rounded-2xl px-4 py-3 focus:border-blue-500 outline-none">{{ student.address }}</textarea>
+
+            </div>
+
+            <!-- Buttons -->
+            <div class="flex gap-4 mt-8">
+
+                <button type="submit"
+                        class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-8 py-3 rounded-2xl shadow-lg hover:scale-105 transition">
+
+                    <i class="bi bi-check-circle-fill mr-2"></i>
+                    Update Student
+
+                </button>
+
+                <a href="{% url 'showlist' %}"
+                class="bg-slate-200 text-slate-700 px-8 py-3 rounded-2xl hover:bg-slate-300 transition">
+
+                    <i class="bi bi-arrow-left mr-2"></i>
+                    Cancel
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock container %}
